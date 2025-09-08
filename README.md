@@ -23,6 +23,10 @@ java LagrangePolynomial <json_file_path>
 java LagrangePolynomial test1.json
 ```
 
+Output: prints only the constant term c (e.g., -9)
+
+Note for PowerShell users: run commands on separate lines (no `&&`).
+
 ## JSON Format
 
 The JSON file should contain:
