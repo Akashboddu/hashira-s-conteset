@@ -210,28 +210,29 @@ public class LagrangePolynomial {
     
     private static BigInteger calculateConstantTerm(BigInteger[] roots) {
         BigInteger constant = BigInteger.ZERO;
+        int k = roots.length;
         
-        for (int i = 0; i < roots.length; i++) {
-            BigInteger term = roots[i]; // y_i
+        for (int i = 0; i < k; i++) {
+            BigInteger yi = roots[i];
             BigInteger numerator = BigInteger.ONE;
             BigInteger denominator = BigInteger.ONE;
             
-            for (int j = 0; j < roots.length; j++) {
-                if (i != j) {
-                    numerator = numerator.multiply(roots[j].negate()); // (0 - x_j)
-                    denominator = denominator.multiply(roots[i].subtract(roots[j])); // (x_i - x_j)
+            for (int j = 0; j < k; j++) {
+                if (i == j) {
+                    continue;
                 }
+                // x coordinates are indices 1..k
+                int xj = j + 1;
+                int xiMinusXj = (i + 1) - xj;
+                numerator = numerator.multiply(BigInteger.valueOf(-xj)); // (0 - xj)
+                denominator = denominator.multiply(BigInteger.valueOf(xiMinusXj)); // (xi - xj)
             }
             
-            // Check for division by zero
             if (denominator.equals(BigInteger.ZERO)) {
-                throw new ArithmeticException("Division by zero detected. Roots must be distinct.");
+                throw new ArithmeticException("Division by zero detected in Lagrange basis computation.");
             }
             
-            // term *= numerator / denominator
-            BigInteger fraction = numerator.divide(denominator);
-            term = term.multiply(fraction);
-            
+            BigInteger term = yi.multiply(numerator).divide(denominator);
             constant = constant.add(term);
         }
         

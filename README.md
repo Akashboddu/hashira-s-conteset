@@ -56,11 +56,11 @@ The JSON file should contain:
 
 ### Test Case 1
 - **File**: test1.json
-- **Expected Result**: Constant term (c) = -9
+- **Expected Result**: 3
 
 ### Test Case 2  
 - **File**: test2.json
-- **Expected Result**: Constant term (c) = 995085094601491
+- **Expected Result**: -6290016743746469796
 
 ## Algorithm
 
